@@ -48,13 +48,14 @@ fun FolderSelectForm(
     onBodyPartClick: (name: String, folder: String) -> Unit,
 ){
     val context = LocalContext.current
-    val isFront by remember { mutableStateOf(true) }
+    var isFront by remember { mutableStateOf(true) }
     val highlightColor = Color(0xFFFFA500) // hex for orange
+    var selectedFile by remember { mutableStateOf<String?>(null) }
 
     val configuration = LocalConfiguration.current
     val screenWidth = configuration.screenWidthDp.dp
-    val spacing = screenWidth * 0.3f
-    val bodyWidth = screenWidth * 0.50f  // 75% of screen width
+    val buttonWidth = screenWidth * 0.4f
+    val bodyWidth = screenWidth * 0.5f
 
     val bodyPartFiles by remember {
         mutableStateOf(context.assets.list("bodyparts")?.filter { it.endsWith(".png") } ?: emptyList())
@@ -78,25 +79,35 @@ fun FolderSelectForm(
         Column( modifier = Modifier
             .padding(innerPadding)
             .fillMaxSize()
-            .background(
-                brush = Brush.linearGradient(
-                    colors = listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary, MaterialTheme.colorScheme.tertiary),
-                    start = Offset(1800f, 1800f),
-                    end = Offset(1800f, 0f)
-                )
-            ),
+            .background(color = MaterialTheme.colorScheme.tertiary),
             verticalArrangement = Arrangement.Top,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(30.dp),
+                    .padding(60.dp)
+                    .pointerInput(bodyPartFiles) {
+                        detectTapGestures { offset ->
+                            val clickedFile = bodyPartFiles.reversed().firstOrNull { file ->
+                                val bitmap = context.assets.open("bodyparts/$file").use { stream ->
+                                    BitmapFactory.decodeStream(stream)
+                                }
+                                val x = (offset.x * bitmap.width / size.width).toInt()
+                                val y = (offset.y * bitmap.height / size.height).toInt()
+                                x in 0 until bitmap.width && y in 0 until bitmap.height &&
+                                        AndroidColor.alpha(bitmap.getPixel(x, y)) != 0
+                            }
+                            clickedFile?.let { file ->
+                                val folder = if (isFront) "Front" else "Back"
+                                selectedFile = file
+                                onBodyPartClick(file, folder)
+                                Log.i("BODYPART", "Selected $file $folder")
+                            }
+                        }
+                    },
                 contentAlignment = Alignment.TopCenter
             ) {
-                var selectedFile by remember { mutableStateOf<String?>(null) }
-
                 bodyPartFiles.forEach { file ->
                     val bitmap = remember(file) {
                         context.assets.open("bodyparts/$file").use { stream ->
@@ -104,29 +115,12 @@ fun FolderSelectForm(
                         }
                     }
 
-
                     Image(
                         bitmap = bitmap.asImageBitmap(),
                         contentDescription = file,
                         modifier = Modifier
                             .width(bodyWidth)
-                            .aspectRatio(aspectRatio)
-                            .pointerInput(file) {
-                                detectTapGestures { offset ->
-                                    val x = (offset.x * bitmap.width / size.width).toInt()
-                                    val y = (offset.y * bitmap.height / size.height).toInt()
-
-                                    if (x in 0 until bitmap.width && y in 0 until bitmap.height) {
-                                        val pixel = bitmap.getPixel(x, y)
-                                        if (AndroidColor.alpha(pixel) != 0) {
-                                            val folder = if (isFront) "Front" else "Back"
-                                            selectedFile = file
-                                            onBodyPartClick(file, folder)
-                                            Log.i("BODYPART", "Selected $file $folder")
-                                        }
-                                    }
-                                }
-                            },
+                            .aspectRatio(aspectRatio),
                         contentScale = ContentScale.Fit,
                         colorFilter = if (file == selectedFile) {
                             ColorFilter.tint(highlightColor.copy(alpha = 0.4f), BlendMode.SrcAtop)
@@ -155,14 +149,19 @@ fun FolderSelectForm(
             }
 
             Button(
-                onClick = { isFront != isFront},
+                onClick = { isFront = !isFront},
                 modifier = Modifier
+                    .width(buttonWidth)
                     .align(Alignment.CenterHorizontally)
-                    .padding(20.dp)
+                    .padding(top = 30.dp)
                     .clip(RoundedCornerShape(20.dp))
             ) {
                 val buttonText = if (isFront) "Front" else "Back"
-                Text(text = buttonText)
+                Text(
+                    text = buttonText,
+                    style = MaterialTheme.typography.displaySmall,
+                    color = MaterialTheme.colorScheme.tertiary
+                    )
             }
 
         }

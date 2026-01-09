@@ -18,12 +18,12 @@ fun CreateMoleField(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add entry for $folder, $bodyPart") },
+        title = { Text("Add a mole for $folder, $bodyPart") },
         text = {
             OutlinedTextField(
                 value = entryName,
                 onValueChange = onEntryNameChange,
-                label = { Text("Entry name") },
+                label = { Text("Mole name") },
                 placeholder = { Text("Mole 1") }
             )
         },
