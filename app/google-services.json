@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "948456245650",
+    "project_id": "mobapp-e9bdc",
+    "storage_bucket": "mobapp-e9bdc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:948456245650:android:202fefff4ac8cbd155d94b",
+        "android_client_info": {
+          "package_name": "com.example.mobapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCBxy_Ccw4IV6fEYeaAzGG4fCSr9O5qjNk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
