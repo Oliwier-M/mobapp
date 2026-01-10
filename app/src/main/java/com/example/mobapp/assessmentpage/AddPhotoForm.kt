@@ -1,8 +1,6 @@
 package com.example.mobapp.assessmentpage
 
-import android.net.Uri
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,7 +22,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.Dp
@@ -44,7 +41,7 @@ fun AssessmentForm(
     ) { innerPadding ->
         Column(
             modifier = Modifier
-                .padding(innerPadding)   // respect NavTopBar padding
+                .padding(innerPadding)
                 .fillMaxSize()
                 .background(
                     brush = Brush.linearGradient(

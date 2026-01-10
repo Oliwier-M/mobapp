@@ -46,7 +46,7 @@
             android:exported="false" />
 
         <activity
-            android:name=".assessmentpage.AssessmentActivity"
+            android:name=".assessmentpage.AddPhotoActivity"
             android:exported="false"/>
 
 

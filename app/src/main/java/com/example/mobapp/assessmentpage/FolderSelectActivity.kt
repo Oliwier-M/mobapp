@@ -69,7 +69,7 @@ class FolderSelectActivity: ComponentActivity() {
 
 private fun navigateAssessment(context: Context, side: String, body: String) {
     Log.d("Navigation", "Navigating to AssessmentActivity")
-    val intent = Intent(context, AssessmentActivity::class.java)
+    val intent = Intent(context, AddPhotoActivity::class.java)
     intent.putExtra("side", side)
     intent.putExtra("body_part", body)
     if (context !is Activity) {

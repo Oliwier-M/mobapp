@@ -1,14 +1,12 @@
 package com.example.mobapp.imageaccept
 
-import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import com.example.mobapp.assessmentpage.AssessmentActivity
+import com.example.mobapp.analysis.AnalysisActivity
+import com.example.mobapp.assessmentpage.AddPhotoActivity
 import com.example.mobapp.navigate.Navigate
 import com.example.mobapp.ui.theme.MoBTheme
 
@@ -24,10 +22,15 @@ class ImageAcceptActivity: ComponentActivity() {
                 ImageAcceptForm(
                     tutorialEnabled = true,
                     imageUri = imageUri,
-
                     onRetryClick = { Navigate.navigateAssessment(this) },
-                    onProceedClick = {
-
+                    onProceedClick = {diameterValue: Float ->
+                        if (imageUri != null) {
+                            val intent = Intent(this, AnalysisActivity::class.java).apply {
+                                putExtra("imageUri", imageUri)
+                                putExtra("diameter", diameterValue)
+                            }
+                            startActivity(intent)
+                        }
                     }
                 )
             }
