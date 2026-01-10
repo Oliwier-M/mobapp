@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 
 @Composable
 fun CreateMoleField(
-    folder: String, // front/back
+    side: String, // front/back
     bodyPart: String,
     entryName: String,
     onEntryNameChange: (String) -> Unit,
@@ -18,7 +18,7 @@ fun CreateMoleField(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add a mole for $folder, $bodyPart") },
+        title = { Text("Add a mole for $side, $bodyPart") },
         text = {
             OutlinedTextField(
                 value = entryName,

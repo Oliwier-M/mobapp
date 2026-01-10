@@ -1,5 +1,8 @@
 package com.example.mobapp.assessmentpage
 
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
@@ -8,7 +11,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.example.mobapp.navigate.Navigate
 import com.example.mobapp.ui.theme.MoBTheme
 
 
@@ -19,14 +21,14 @@ class FolderSelectActivity: ComponentActivity() {
         setContent {
             MoBTheme {
                 var selectedBodyPart by remember { mutableStateOf<String?>(null) }
-                var selectedFolder by remember { mutableStateOf<String?>(null) }
+                var selectedSide by remember { mutableStateOf<String?>(null) }
                 var showDialog by remember { mutableStateOf(false) }
                 var entryName by remember { mutableStateOf("") }
 
                 FolderSelectForm(
                     onBodyPartClick = { file, folder ->
                         selectedBodyPart = formatBodyPartName(file)
-                        selectedFolder = folder
+                        selectedSide = folder
 //                        entryName = ""
                         showDialog = true
 
@@ -34,9 +36,9 @@ class FolderSelectActivity: ComponentActivity() {
                     }
                 )
 
-                if (showDialog && selectedBodyPart != null && selectedFolder != null){
+                if (showDialog && selectedBodyPart != null && selectedSide != null){
                     CreateMoleField(
-                        folder = selectedFolder.toString(),
+                        side = selectedSide.toString(),
                         bodyPart = selectedBodyPart.toString(),
                         entryName = entryName,
                         onEntryNameChange = { newName ->
@@ -44,14 +46,14 @@ class FolderSelectActivity: ComponentActivity() {
                             Log.d("DEBUG", "entryName now: $entryName")
                         },
                         onConfirm = {
-                            Log.i("FolderSelection", "Selected Folder: $selectedFolder, Body part:  $selectedBodyPart, Enty Name: $entryName")
-                            //TODO: save entry to firebase, open assesmentactivity
+                            Log.i("FolderSelection", "Selected Folder: $selectedSide, Body part:  $selectedBodyPart, Enty Name: $entryName")
+                            //TODO:
                             showDialog = false
-                            Navigate.navigateAssessment(this)
+                            navigateAssessment(this, selectedSide.toString(), selectedBodyPart.toString())
                         },
                         onDismiss = {
                             selectedBodyPart = null
-                            selectedFolder = null
+                            selectedSide = null
                             entryName = ""
                             showDialog = false
                         },
@@ -65,6 +67,16 @@ class FolderSelectActivity: ComponentActivity() {
     }
 }
 
+private fun navigateAssessment(context: Context, side: String, body: String) {
+    Log.d("Navigation", "Navigating to AssessmentActivity")
+    val intent = Intent(context, AssessmentActivity::class.java)
+    intent.putExtra("side", side)
+    intent.putExtra("body_part", body)
+    if (context !is Activity) {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    context.startActivity(intent)
+}
 
 private fun formatBodyPartName(fileName: String): String {
     return fileName
