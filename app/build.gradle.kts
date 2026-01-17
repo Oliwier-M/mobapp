@@ -45,7 +45,7 @@ android {
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
-            pickFirsts += "META-INF/native-image/org.mongodb/bson/native-image.properties" // add this
+            pickFirsts += "META-INF/native-image/org.mongodb/bson/native-image.properties"
         }
     }
 }
@@ -55,6 +55,9 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
+
+    //opencv
+    implementation("com.quickbirdstudios:opencv-contrib:4.5.3.0")
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))

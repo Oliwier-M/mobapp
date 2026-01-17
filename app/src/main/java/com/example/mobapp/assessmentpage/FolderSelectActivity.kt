@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.example.mobapp.navigate.Navigate
 import com.example.mobapp.ui.theme.MoBTheme
 
 
@@ -47,9 +48,8 @@ class FolderSelectActivity: ComponentActivity() {
                         },
                         onConfirm = {
                             Log.i("FolderSelection", "Selected Folder: $selectedSide, Body part:  $selectedBodyPart, Enty Name: $entryName")
-                            //TODO:
                             showDialog = false
-                            navigateAssessment(this, selectedSide.toString(), selectedBodyPart.toString())
+                            Navigate.navigateAddPhoto(this, selectedSide.toString(), selectedBodyPart.toString(), entryName)
                         },
                         onDismiss = {
                             selectedBodyPart = null
@@ -65,17 +65,6 @@ class FolderSelectActivity: ComponentActivity() {
 
 
     }
-}
-
-private fun navigateAssessment(context: Context, side: String, body: String) {
-    Log.d("Navigation", "Navigating to AssessmentActivity")
-    val intent = Intent(context, AssessmentActivity::class.java)
-    intent.putExtra("side", side)
-    intent.putExtra("body_part", body)
-    if (context !is Activity) {
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    }
-    context.startActivity(intent)
 }
 
 private fun formatBodyPartName(fileName: String): String {

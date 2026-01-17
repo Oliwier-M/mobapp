@@ -19,7 +19,6 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.example.mobapp.imageaccept.ImageAcceptActivity
-import com.example.mobapp.imageaccept.ImageAcceptForm
 import com.example.mobapp.ui.theme.MoBTheme
 import java.io.File
 import java.io.IOException
@@ -27,7 +26,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class AssessmentActivity: ComponentActivity() {
+class AddPhotoActivity: ComponentActivity() {
     private lateinit var cameraResultLauncher: ActivityResultLauncher<Intent>
     private lateinit var galleryResultLauncher: ActivityResultLauncher<Intent>
     private val currentDate = Date()
@@ -35,10 +34,32 @@ class AssessmentActivity: ComponentActivity() {
     private val imageDate = dateFormat.format(currentDate)
 //    private val imageManager = ImageUtils()
 
+
+    private lateinit var side: String
+    private lateinit var bodyPart: String
+    private lateinit var moleName: String
     private val imageUri = mutableStateOf<Uri?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        side = intent.getStringExtra("side") ?: run {
+            Log.e("AddPhotoActivity", "side missing!")
+            finish()
+            return
+        }
+
+        bodyPart = intent.getStringExtra("body_part") ?: run {
+            Log.e("AddPhotoActivity", "body_part missing!")
+            finish()
+            return
+        }
+
+        moleName = intent.getStringExtra("mole_name") ?: run {
+            Log.e("AddPhotoActivity", "mole_name missing!")
+            finish()
+            return
+        }
 
         cameraResultLauncher =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -65,7 +86,7 @@ class AssessmentActivity: ComponentActivity() {
 
         setContent {
             MoBTheme() {
-                AssessmentForm(
+                AddPhotoForm(
                     onCameraClick = {
                         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
                             != PackageManager.PERMISSION_GRANTED
@@ -81,8 +102,6 @@ class AssessmentActivity: ComponentActivity() {
                     },
                     onGalleryClick = {
                         Log.e("onGalleryClick", "detected")
-                        // TODO: check user's API level if above 33 -> use READ_EXTERNAL_STORAGE
-                        //  if below -> READ_MEDIA_IMAGES
                         if (ContextCompat.checkSelfPermission(
                                 this,
                                 Manifest.permission.READ_EXTERNAL_STORAGE
@@ -161,7 +180,7 @@ class AssessmentActivity: ComponentActivity() {
                 put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
                 put(
                     MediaStore.Images.Media.RELATIVE_PATH,
-                    Environment.DIRECTORY_PICTURES + "/PhysioConsult"
+                    Environment.DIRECTORY_PICTURES + "/MoB"
                 )
             }
 
@@ -193,6 +212,9 @@ class AssessmentActivity: ComponentActivity() {
 
     private fun navigateToImageAcceptance(uri: Uri){
         val intent = Intent(this, ImageAcceptActivity::class.java).apply{
+            putExtra("side", side)
+            putExtra("body_part", bodyPart)
+            putExtra("mole_name", moleName)
             putExtra("image_uri", uri)
         }
         startActivity(intent)

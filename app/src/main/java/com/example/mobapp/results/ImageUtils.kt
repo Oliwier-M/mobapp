@@ -1,4 +1,4 @@
-package com.example.mobapp
+package com.example.mobapp.results
 
 import android.content.Context
 import android.graphics.Bitmap

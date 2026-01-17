@@ -1,10 +1,6 @@
 package com.example.mobapp.imageaccept
 
-import android.app.Activity
-import android.content.Context
-import android.content.Intent
 import android.net.Uri
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,11 +13,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -36,8 +30,6 @@ import androidx.compose.ui.unit.dp
 import coil.compose.rememberImagePainter
 import com.example.mobapp.navtopbar.NavTopBar
 import com.example.mobapp.R
-import com.example.mobapp.assessmentpage.AssessmentActivity
-import com.example.mobapp.ui.theme.Typography
 
 
 @Composable
@@ -45,7 +37,7 @@ fun ImageAcceptForm(
     tutorialEnabled: Boolean = true,
     imageUri: Uri? = null,
     onRetryClick: () -> Unit,
-    onProceedClick: () -> Unit
+    onProceedClick: (Float) -> Unit
 ){
 //    var tutorialEnabled by rememberSaveable() { mutableStateOf(true) }
 //    var tutorialStep by rememberSaveable { mutableStateOf(0) }
@@ -56,6 +48,12 @@ fun ImageAcceptForm(
 //        "Use the camera to take a photo.",
 //        "Or select a photo from your gallery."
 //    )
+
+    val sizeInput = rememberSaveable { mutableStateOf("") }
+
+    val sizeValue = sizeInput.value.toFloatOrNull()
+    val isSizeValid = sizeValue != null && sizeValue in 0.1f..50f
+
 
     val placeholderPainter = rememberImagePainter(
         data = imageUri ?: R.drawable.image_placeholder,
@@ -71,7 +69,7 @@ fun ImageAcceptForm(
     ) { innerPadding ->
         Column(
             modifier = Modifier
-                .padding(innerPadding)   // respect NavTopBar padding
+                .padding(innerPadding)
                 .fillMaxSize()
                 .background(
                     brush = Brush.linearGradient(
@@ -92,7 +90,7 @@ fun ImageAcceptForm(
             ) {
                 imageUri?.let {
                     Image(
-                        painter = placeholderPainter, // TODO: change it to the actual image
+                        painter = placeholderPainter,
                         contentDescription = "Selected Image",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
@@ -102,7 +100,23 @@ fun ImageAcceptForm(
                     )
                 }
             }
-//            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = "Measure and enter mole diameter in mm",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onTertiary,
+//                modifier = Modifier.padding(top = 4.dp)
+            )
+
+            DiameterField(
+                value = sizeInput.value,
+                onValueChange = { sizeInput.value = it },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 30.dp)
+            )
+
 
             Row(
                 modifier = Modifier.fillMaxSize(),
@@ -124,7 +138,13 @@ fun ImageAcceptForm(
                 }
 
                 Button(
-                    onClick = {onProceedClick()},
+                    onClick = {
+                        val diameterValue = sizeInput.value.toFloatOrNull()
+                        if (diameterValue != null) {
+                            onProceedClick(diameterValue)
+                        }
+                    },
+                    enabled = isSizeValid,
                     shape = RoundedCornerShape(20.dp),
                     modifier = Modifier
                         .weight(1f)

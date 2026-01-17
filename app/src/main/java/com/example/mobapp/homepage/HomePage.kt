@@ -1,7 +1,3 @@
-import android.app.Activity
-import android.content.Context
-import android.content.Intent
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,8 +15,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.mobapp.R
-import com.example.mobapp.assessmentpage.AssessmentActivity
-import com.example.mobapp.assessmentpage.AssessmentForm
 import com.example.mobapp.navigate.Navigate
 import com.example.mobapp.navtopbar.NavTopBar
 
